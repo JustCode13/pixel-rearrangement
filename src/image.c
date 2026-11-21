@@ -69,3 +69,17 @@ int image_get_pixel(Image *image_ptr, int x, int y, unsigned int *pixels) {
 
     return 0;
 }
+
+int image_set_pixel(Image *image_ptr, int x, int y, unsigned int *pixels) {
+    if (x < 0 || x >= image_ptr->width || y < 0 || y >= image_ptr->height) {
+        return 1;
+    }
+
+    int index = (y * image_ptr->width + x) * image_ptr->channels;
+
+    image_ptr->pixels[index] = pixels[0];
+    image_ptr->pixels[index + 1] = pixels[1];
+    image_ptr->pixels[index + 2] = pixels[2];
+
+    return 0;
+}
