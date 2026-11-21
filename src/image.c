@@ -43,3 +43,11 @@ int image_save(char *file_name, Image *image_ptr) {
 
     return 0;
 }
+
+void image_free(Image *image_ptr) {
+    image_ptr->width = 0;
+    image_ptr->height = 0;
+    image_ptr->channels = 0;
+
+    stbi_image_free(image_ptr->pixels);
+}
