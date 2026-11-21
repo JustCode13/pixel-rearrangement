@@ -83,3 +83,25 @@ int image_set_pixel(Image *image_ptr, int x, int y, unsigned int *pixels) {
 
     return 0;
 }
+
+int image_create(Image *image_ptr, int width, int height) {
+
+    if (width <= 0 || height <= 0) {
+        return -1;
+    }
+
+    size_t required_mem = (size_t)height * width * 3;
+
+    unsigned char *mem = calloc(required_mem, 1);
+
+    if (mem == NULL) {
+        return -1;
+    }
+
+    image_ptr->width = width;
+    image_ptr->height = height;
+    image_ptr->channels = 3;
+    image_ptr->pixels = mem;
+
+    return 0;
+}
