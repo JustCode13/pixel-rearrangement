@@ -51,3 +51,21 @@ void image_free(Image *image_ptr) {
 
     stbi_image_free(image_ptr->pixels);
 }
+
+int image_get_pixel(Image *image_ptr, int x, int y, unsigned int *pixels) {
+    if (x < 0 || x >= image_ptr->width || y < 0 || y >= image_ptr->height) {
+        return 1;
+    }
+
+    int index = (y * image_ptr->width + x) * image_ptr->channels;
+
+    unsigned int r = image_ptr->pixels[index];
+    unsigned int g = image_ptr->pixels[index + 1];
+    unsigned int b = image_ptr->pixels[index + 2];
+
+    pixels[0] = r;
+    pixels[1] = g;
+    pixels[2] = b;
+
+    return 0;
+}
