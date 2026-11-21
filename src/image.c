@@ -29,3 +29,17 @@ int image_load(char *image_path, Image *image_ptr) {
 
     return 0;
 }
+
+int image_save(char *file_name, Image *image_ptr) {
+    int success = stbi_write_png(file_name, image_ptr->width, image_ptr->height,
+                                 image_ptr->channels, image_ptr->pixels,
+                                 image_ptr->width * image_ptr->channels);
+
+    if (success) {
+        fprintf(stdout, "Image saved successfully!\n");
+    } else {
+        fprintf(stderr, "Failed to save image\n");
+    }
+
+    return 0;
+}
