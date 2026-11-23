@@ -68,3 +68,19 @@ void color_to_hsl(Color *color, SortKey *key) {
     key->sat = (float)saturation;
     key->lightness = (float)lightness;
 }
+
+SortKey *color_make_key(Color *color) {
+    float lum = color_luminance(color);
+
+    SortKey *sortkey = malloc(sizeof(SortKey));
+
+    if (sortkey == NULL) {
+        return NULL;
+    }
+
+    color_to_hsl(color, sortkey);
+
+    sortkey->lum = lum;
+
+    return sortkey;
+}
