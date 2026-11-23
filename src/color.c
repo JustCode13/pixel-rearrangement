@@ -84,3 +84,26 @@ SortKey *color_make_key(Color *color) {
 
     return sortkey;
 }
+
+int color_key_compare(SortKey const *key1, SortKey const *key2) {
+    if (key1->lum < key2->lum) {
+        return -1;
+    } else if (key1->lum > key2->lum) {
+        return 1;
+    } else {
+        if (key1->hue < key2->hue) {
+            return -1;
+        } else if (key1->hue > key2->hue) {
+            return 1;
+        } else {
+            if (key1->sat < key2->sat) {
+                return -1;
+            } else if (key1->sat > key2->sat) {
+                return 1;
+            } else
+                return 0;
+        }
+    }
+
+    return 0;
+}
