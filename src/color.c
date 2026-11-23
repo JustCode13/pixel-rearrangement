@@ -29,3 +29,42 @@ float color_luminance(Color const *color) {
 
     return lum;
 }
+
+void color_to_hsl(Color *color, SortKey *key) {
+    double R = color->r / 255.0;
+    double G = color->g / 255.0;
+    double B = color->b / 255.0;
+
+    double max = R > G ? (R > B ? R : B) : (G > B ? G : B);
+    double min = R < G ? (R < B ? R : B) : (G < B ? G : B);
+
+    double difference = max - min;
+
+    double lightness = (max + min) / 2.0;
+
+    double saturation = 0.0;
+
+    if (difference != 0.0) {
+        saturation = difference / (1.0 - fabs(2.0 * lightness - 1.0));
+    }
+
+    double hue = 0.0;
+
+    if (difference != 0.0) {
+        if (max == R) {
+            hue = 60.0 * ((G - B) / difference);
+        } else if (max == G) {
+            hue = 60.0 * (2.0 + (B - R) / difference);
+        } else {
+            hue = 60.0 * (4.0 + (R - G) / difference);
+        }
+    }
+
+    if (hue < 0.0) {
+        hue += 360.0;
+    }
+
+    key->hue = (float)hue;
+    key->sat = (float)saturation;
+    key->lightness = (float)lightness;
+}
