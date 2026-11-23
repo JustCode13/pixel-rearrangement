@@ -8,4 +8,6 @@ typedef struct SortEntry {
     SortKey *key;
 } SortEntry;
 
+void sort_build_entries(Image *image, SortEntry *entries);
+
 #endif
