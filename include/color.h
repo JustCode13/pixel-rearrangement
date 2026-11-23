@@ -13,6 +13,13 @@ typedef struct SortKey {
     float lum;
     float hue;
     float sat;
+    float lightness;
 } SortKey;
+
+SortKey *color_make_key(Color *color);
+int color_key_compare(SortKey const *key1, SortKey const *key2);
+void color_to_hsl(Color *color, SortKey *key);
+float color_luminance(Color const *color);
+Color *color_from_image(Image const *image, int index);
 
 #endif

@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+
 #define STB_IMAGE_IMPLEMENTATION
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 
@@ -18,14 +19,6 @@ int image_load(char *image_path, Image *image_ptr) {
         printf("Failed to load image: %s\n", stbi_failure_reason());
         return 1;
     }
-
-    printf("Image loaded successfully!\n");
-    printf("Width: %d\n", image_ptr->width);
-    printf("Height: %d\n", image_ptr->height);
-    printf("Channels: %d\n", image_ptr->channels);
-    printf("Image[0]: %d\n", image_ptr->pixels[0]);
-    printf("Image[0]: %d\n", image_ptr->pixels[1]);
-    printf("Image[0]: %d\n", image_ptr->pixels[2]);
 
     return 0;
 }
