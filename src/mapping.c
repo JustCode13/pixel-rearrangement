@@ -22,3 +22,12 @@ Mapping *mapping_create(int count) {
 
     return mapping;
 }
+
+void mapping_free(Mapping *mapping) {
+    if (mapping == NULL) {
+        return;
+    }
+
+    free(mapping->dest);
+    free(mapping);
+}
