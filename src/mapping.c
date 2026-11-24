@@ -31,3 +31,32 @@ void mapping_free(Mapping *mapping) {
     free(mapping->dest);
     free(mapping);
 }
+
+int mapping_validate(Mapping *mapping) {
+    int *seen = calloc(mapping->count, sizeof(int));
+
+    if (seen == NULL) {
+        return 1;
+    }
+
+    int seen_count = 0;
+
+    for (int i = 0; i < mapping->count; i++) {
+        int dest_index = mapping->dest[i];
+
+        if (dest_index < 0 || dest_index >= mapping->count) {
+            return 1;
+        }
+
+        seen[i] = mapping->dest[i];
+        seen_count++;
+
+        for (int j = 0; j < seen_count; j++) {
+            if (seen[j] == mapping->dest[i]) {
+                return 1;
+            }
+        }
+    }
+
+    return 0;
+}
