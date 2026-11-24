@@ -26,3 +26,7 @@ int compare_entries(const void *a, const void *b) {
 
     return result;
 }
+
+void sort_entries(SortEntry *entries, int entries_count) {
+    qsort(entries, entries_count, sizeof(SortEntry), compare_entries);
+}
