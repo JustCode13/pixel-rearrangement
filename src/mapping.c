@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "../include/color.h"
+#include "../include/image.h"
 #include "../include/mapping.h"
 
 Mapping *mapping_create(int count) {
@@ -56,6 +58,35 @@ int mapping_validate(Mapping *mapping) {
                 return 1;
             }
         }
+    }
+
+    return 0;
+}
+
+int mapping_apply(Image *src_image, Mapping *mapping, Image *output_img) {
+    int total_pixels = src_image->width * src_image->height;
+
+    if (mapping->count != total_pixels ||
+        total_pixels != output_img->height * output_img->width ||
+        src_image->channels != output_img->channels) {
+        return -1;
+    }
+
+    for (int i = 0; i < total_pixels; i++) {
+
+        Color *color = color_from_image(src_image, i);
+
+        if (color == NULL) {
+            return -1;
+        }
+
+        int offset = mapping->dest[i] * output_img->channels;
+
+        output_img->pixels[offset] = color->r;
+        output_img->pixels[offset + 1] = color->g;
+        output_img->pixels[offset + 2] = color->b;
+
+        free(color);
     }
 
     return 0;
