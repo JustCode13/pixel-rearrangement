@@ -1,5 +1,8 @@
 #include <stdio.h>
+#include <stdlib.h>
 
+#include "../include/color.h"
+#include "../include/image.h"
 #include "../include/sort.h"
 
 void sort_build_entries(Image *image, SortEntry *entries) {
@@ -13,4 +16,13 @@ void sort_build_entries(Image *image, SortEntry *entries) {
 
         entries[i].key = key;
     }
+}
+
+int compare_entries(const void *a, const void *b) {
+    SortKey const *key1 = (SortKey *)a;
+    SortKey const *key2 = (SortKey *)b;
+
+    int result = color_key_compare(key1, key2);
+
+    return result;
 }
