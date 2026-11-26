@@ -2,12 +2,19 @@
 #define COLOR_H
 
 #include "image.h"
+#include <stdint.h>
 
 typedef struct Color {
-    unsigned char r;
-    unsigned char b;
-    unsigned char g;
+    uint8_t r;
+    uint8_t b;
+    uint8_t g;
 } Color;
+
+typedef struct Hsl {
+    float h;
+    float s;
+    float l;
+} Hsl;
 
 typedef struct SortKey {
     float lum;
