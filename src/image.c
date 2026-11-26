@@ -117,18 +117,16 @@ Color *image_get_pixel(Image *img, int x, int y) {
 //     return 0;
 // }
 
-int image_set_pixel(Image *image_ptr, int x, int y, unsigned int *pixels) {
+void image_set_pixel(Image *image_ptr, int x, int y, Color *color) {
     if (x < 0 || x >= image_ptr->width || y < 0 || y >= image_ptr->height) {
-        return 1;
+        return;
     }
 
     int index = (y * image_ptr->width + x) * image_ptr->channels;
 
-    image_ptr->pixels[index] = pixels[0];
-    image_ptr->pixels[index + 1] = pixels[1];
-    image_ptr->pixels[index + 2] = pixels[2];
-
-    return 0;
+    image_ptr->pixels[index] = color->r;
+    image_ptr->pixels[index + 1] = color->g;
+    image_ptr->pixels[index + 2] = color->b;
 }
 
 // int image_create(Image *image_ptr, int width, int height) {
