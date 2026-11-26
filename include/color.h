@@ -24,9 +24,9 @@ typedef struct SortKey {
 } SortKey;
 
 SortKey *color_make_key(Color *color);
-int color_key_compare(SortKey const *key1, SortKey const *key2);
 void color_to_hsl(Color *color, SortKey *key);
 float color_luminance(Color const *color);
 Color *color_from_image(Image const *image, int index);
+int color_key_compare(SortKey const *a, SortKey const *b);
 
 #endif
