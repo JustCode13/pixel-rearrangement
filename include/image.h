@@ -1,12 +1,14 @@
 #ifndef IMAGE_H
 #define IMAGE_H
 
+#include <stdint.h>
+
 typedef struct Image {
     int width;
     int height;
     int channels;
 
-    unsigned char *pixels;
+    uint8_t *pixels;
 } Image;
 
 int image_load(char *image_path, Image *image_ptr);
