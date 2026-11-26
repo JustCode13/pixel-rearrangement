@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #define STB_IMAGE_IMPLEMENTATION
 #define STB_IMAGE_WRITE_IMPLEMENTATION
@@ -9,18 +10,46 @@
 #include "../include/stb_image.h"
 #include "../include/stb_image_write.h"
 
-#include <string.h>
-
-int image_load(char *image_path, Image *image_ptr) {
-    image_ptr->pixels = stbi_load(image_path, &image_ptr->width,
-                                  &image_ptr->height, &image_ptr->channels, 0);
-
-    if (image_ptr->pixels == NULL) {
-        printf("Failed to load image: %s\n", stbi_failure_reason());
-        return 1;
+Image *image_create(int w, int h) {
+    if (w < 1 || h < 1) {
+        return NULL;
     }
 
-    return 0;
+    Image *image = malloc(sizeof(Image));
+
+    if (image == NULL) {
+        return NULL;
+    }
+
+    size_t total_pixels = (w * h) * 3;
+
+    uint8_t *pixels = calloc(total_pixels, sizeof(uint8_t));
+
+    if (pixels == NULL) {
+        free(image);
+        return NULL;
+    }
+
+    image->width = w;
+    image->height = h;
+    image->pixels = pixels;
+
+    return image;
+}
+
+Image *image_load(const char *image_path) {
+    Image *image = malloc(sizeof(Image));
+
+    image->pixels = stbi_load(image_path, &image->width, &image->height,
+                              &image->channels, 0);
+    if (image->pixels == NULL) {
+
+        printf("Failed to load image: %s\n", stbi_failure_reason());
+        free(image);
+        return NULL;
+    }
+
+    return image;
 }
 
 int image_save(char *file_name, Image *image_ptr) {
@@ -77,24 +106,24 @@ int image_set_pixel(Image *image_ptr, int x, int y, unsigned int *pixels) {
     return 0;
 }
 
-int image_create(Image *image_ptr, int width, int height) {
-
-    if (width <= 0 || height <= 0) {
-        return -1;
-    }
-
-    size_t required_mem = (size_t)height * width * 3;
-
-    unsigned char *mem = calloc(required_mem, 1);
-
-    if (mem == NULL) {
-        return -1;
-    }
-
-    image_ptr->width = width;
-    image_ptr->height = height;
-    image_ptr->channels = 3;
-    image_ptr->pixels = mem;
-
-    return 0;
-}
+// int image_create(Image *image_ptr, int width, int height) {
+//
+//     if (width <= 0 || height <= 0) {
+//         return -1;
+//     }
+//
+//     size_t required_mem = (size_t)height * width * 3;
+//
+//     unsigned char *mem = calloc(required_mem, 1);
+//
+//     if (mem == NULL) {
+//         return -1;
+//     }
+//
+//     image_ptr->width = width;
+//     image_ptr->height = height;
+//     image_ptr->channels = 3;
+//     image_ptr->pixels = mem;
+//
+//     return 0;
+// }
