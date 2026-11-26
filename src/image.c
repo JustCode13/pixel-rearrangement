@@ -6,6 +6,7 @@
 #define STB_IMAGE_IMPLEMENTATION
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 
+#include "../include/color.h"
 #include "../include/image.h"
 #include "../include/stb_image.h"
 #include "../include/stb_image_write.h"
@@ -40,6 +41,10 @@ Image *image_create(int w, int h) {
 Image *image_load(const char *image_path) {
     Image *image = malloc(sizeof(Image));
 
+    if (image == NULL) {
+        return NULL;
+    }
+
     image->pixels = stbi_load(image_path, &image->width, &image->height,
                               &image->channels, 0);
     if (image->pixels == NULL) {
@@ -52,18 +57,18 @@ Image *image_load(const char *image_path) {
     return image;
 }
 
-int image_save(char *file_name, Image *image_ptr) {
-    int success = stbi_write_png(file_name, image_ptr->width, image_ptr->height,
+int image_save(char *file_path, const Image *image_ptr) {
+    int success = stbi_write_png(file_path, image_ptr->width, image_ptr->height,
                                  image_ptr->channels, image_ptr->pixels,
                                  image_ptr->width * image_ptr->channels);
 
     if (success) {
         fprintf(stdout, "Image saved successfully!\n");
+        return 1;
     } else {
         fprintf(stderr, "Failed to save image\n");
+        return -1;
     }
-
-    return 0;
 }
 
 void image_free(Image *image_ptr) {
@@ -74,23 +79,43 @@ void image_free(Image *image_ptr) {
     stbi_image_free(image_ptr->pixels);
 }
 
-int image_get_pixel(Image *image_ptr, int x, int y, unsigned int *pixels) {
-    if (x < 0 || x >= image_ptr->width || y < 0 || y >= image_ptr->height) {
-        return 1;
+Color *image_get_pixel(Image *img, int x, int y) {
+    if (x < 0 || x >= img->width || y < 0 || y >= img->height) {
+        return NULL;
     }
 
-    int index = (y * image_ptr->width + x) * image_ptr->channels;
+    int index = (y * img->width + x) * img->channels;
 
-    unsigned int r = image_ptr->pixels[index];
-    unsigned int g = image_ptr->pixels[index + 1];
-    unsigned int b = image_ptr->pixels[index + 2];
+    Color *color = malloc(sizeof(Color));
 
-    pixels[0] = r;
-    pixels[1] = g;
-    pixels[2] = b;
+    if (color == NULL) {
+        return NULL;
+    }
 
-    return 0;
+    color->r = (uint8_t)img->pixels[index];
+    color->g = (uint8_t)img->pixels[index + 1];
+    color->b = (uint8_t)img->pixels[index + 2];
+
+    return color;
 }
+
+// int image_get_pixel(Image *image_ptr, int x, int y, unsigned int *pixels) {
+//     if (x < 0 || x >= image_ptr->width || y < 0 || y >= image_ptr->height) {
+//         return 1;
+//     }
+//
+//     int index = (y * image_ptr->width + x) * image_ptr->channels;
+//
+//     unsigned int r = image_ptr->pixels[index];
+//     unsigned int g = image_ptr->pixels[index + 1];
+//     unsigned int b = image_ptr->pixels[index + 2];
+//
+//     pixels[0] = r;
+//     pixels[1] = g;
+//     pixels[2] = b;
+//
+//     return 0;
+// }
 
 int image_set_pixel(Image *image_ptr, int x, int y, unsigned int *pixels) {
     if (x < 0 || x >= image_ptr->width || y < 0 || y >= image_ptr->height) {

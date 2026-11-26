@@ -3,6 +3,8 @@
 
 #include <stdint.h>
 
+#include "color.h"
+
 typedef struct Image {
     int width;
     int height;
@@ -11,11 +13,12 @@ typedef struct Image {
     uint8_t *pixels;
 } Image;
 
-int image_load(char *image_path, Image *image_ptr);
-int image_save(char *file_name, Image *image_ptr);
+Image *image_load(const char *image_path);
+int image_save(char *file_path, const Image *image_ptr);
 void image_free(Image *image_ptr);
-int image_get_pixel(Image *image_ptr, int x, int y, unsigned int *pixels);
+Color *image_get_pixel(Image *img, int x, int y);
 int image_set_pixel(Image *image_ptr, int x, int y, unsigned int *pixels);
-int image_create(Image *image_ptr, int width, int height);
+// int image_create(Image *image_ptr, int width, int height);
+Image *image_create(int w, int h);
 
 #endif

@@ -1,7 +1,6 @@
 #ifndef COLOR_H
 #define COLOR_H
 
-#include "image.h"
 #include <stdint.h>
 
 typedef struct Color {
@@ -22,6 +21,8 @@ typedef struct SortKey {
     float sat;
     float lightness;
 } SortKey;
+
+typedef struct Image Image;
 
 SortKey *color_make_key(Color *color);
 void color_to_hsl(Color *color, SortKey *key);
