@@ -13,17 +13,17 @@ Color *color_from_image(Image const *image, int index) {
         return NULL;
     }
 
-    color->r = offset;
-    color->g = offset + 1;
-    color->b = offset + 2;
+    color->r = image->pixels[offset];
+    color->g = image->pixels[offset + 1];
+    color->b = image->pixels[offset + 2];
 
     return color;
 }
 
 float color_luminance(Color const *color) {
-    int r = (int)color->r * 0.299;
-    int g = (int)color->g * 0.587;
-    int b = (int)color->b * 0.114;
+    uint8_t r = (uint8_t)color->r * 0.299;
+    uint8_t g = (uint8_t)color->g * 0.587;
+    uint8_t b = (uint8_t)color->b * 0.114;
 
     float lum = r + g + b;
 
