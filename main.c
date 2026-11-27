@@ -16,6 +16,12 @@ typedef struct Args {
     const char *out_dir;
 } Args;
 
+void print_usage(const char *prog) {
+    printf("USAGE: src_img tgt_img --size N --frames N --ease linear|cubit "
+           "--out dir");
+
+    return;
+}
 
 int main(void) {
     Color colors1[] = {
