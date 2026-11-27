@@ -1,7 +1,21 @@
+#include <errno.h>
+#include <limits.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
+#include "include/animate.h"
 #include "include/color.h"
-#include "include/image.h"
+
+typedef struct Args {
+    const char *src_path;
+    const char *tgt_path;
+    int size;
+    int frames;
+    EaseType ease;
+    const char *out_dir;
+} Args;
+
 
 int main(void) {
     Color colors1[] = {
