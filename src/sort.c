@@ -14,8 +14,18 @@ static int entry_compare(const void *a, const void *b) {
     return result;
 }
 
-void sort_build_entries(Image *image, SortEntry *entries) {
+SortEntry *sort_build_entries(const Image *image) {
+    if (image == NULL) {
+        return NULL;
+    }
+
     unsigned int total_pixels_size = image->width * image->height;
+
+    SortEntry *entries = malloc(sizeof(SortEntry) * total_pixels_size);
+
+    if (entries == NULL) {
+        return NULL;
+    }
 
     for (unsigned int i = 0; i < total_pixels_size; i++) {
         entries[i].index = i;
@@ -25,8 +35,9 @@ void sort_build_entries(Image *image, SortEntry *entries) {
 
         entries[i].key = key;
     }
-}
 
+    return entries;
+}
 
 void sort_entries(SortEntry *entries, int entries_count) {
     qsort(entries, entries_count, sizeof(SortEntry), compare_entries);
