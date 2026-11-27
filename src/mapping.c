@@ -1,10 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../include/color.h"
-#include "../include/image.h"
 #include "../include/mapping.h"
-#include "../include/sort.h"
 
 Mapping *mapping_create(const Image *src, const Image *tgt) {
     if (src == NULL || tgt == NULL || src->height != tgt->height ||
@@ -59,31 +56,34 @@ void mapping_free(Mapping *mapping) {
     free(mapping);
 }
 
-int mapping_validate(Mapping *mapping) {
+int mapping_validate(const Mapping *mapping) {
+    if (mapping == NULL || mapping->dest == NULL || mapping->count < 1) {
+        return 1;
+    }
+
     int *seen = calloc(mapping->count, sizeof(int));
 
     if (seen == NULL) {
         return 1;
     }
 
-    int seen_count = 0;
-
     for (int i = 0; i < mapping->count; i++) {
         int dest_index = mapping->dest[i];
 
         if (dest_index < 0 || dest_index >= mapping->count) {
+            free(seen);
             return 1;
         }
 
-        seen[i] = mapping->dest[i];
-        seen_count++;
-
-        for (int j = 0; j < seen_count; j++) {
-            if (seen[j] == mapping->dest[i]) {
-                return 1;
-            }
+        if (seen[mapping->dest[i]] == 1) {
+            free(seen);
+            return 1;
         }
+
+        seen[mapping->dest[i]] = 1;
     }
+
+    free(seen);
 
     return 0;
 }
