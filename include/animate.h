@@ -1,0 +1,23 @@
+#ifndef ANIMATE_H
+#define ANIMATE_H
+
+#include <math.h>
+
+#include "image.h"
+#include "mapping.h"
+
+typedef enum EaseType {
+    EASE_LINEAR,
+    EASE_IN_OUT_CUBIC,
+} EaseType;
+
+typedef struct AnimConfig {
+    int frames;
+    EaseType ease;
+    const char *out_dir;
+} AnimConfig;
+
+float animate_ease(EaseType type, float t);
+void animate_render_frame(Image *src, const Mapping *m, float t, Image *canvas);
+
+#endif
