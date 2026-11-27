@@ -5,6 +5,15 @@
 #include "../include/image.h"
 #include "../include/sort.h"
 
+static int entry_compare(const void *a, const void *b) {
+    SortKey const *key1 = (SortKey *)a;
+    SortKey const *key2 = (SortKey *)b;
+
+    int result = color_key_compare(key1, key2);
+
+    return result;
+}
+
 void sort_build_entries(Image *image, SortEntry *entries) {
     unsigned int total_pixels_size = image->width * image->height;
 
@@ -18,14 +27,6 @@ void sort_build_entries(Image *image, SortEntry *entries) {
     }
 }
 
-int compare_entries(const void *a, const void *b) {
-    SortKey const *key1 = (SortKey *)a;
-    SortKey const *key2 = (SortKey *)b;
-
-    int result = color_key_compare(key1, key2);
-
-    return result;
-}
 
 void sort_entries(SortEntry *entries, int entries_count) {
     qsort(entries, entries_count, sizeof(SortEntry), compare_entries);
