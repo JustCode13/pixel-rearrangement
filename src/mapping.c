@@ -4,26 +4,71 @@
 #include "../include/color.h"
 #include "../include/image.h"
 #include "../include/mapping.h"
+#include "../include/sort.h"
 
-Mapping *mapping_create(int count) {
+Mapping *mapping_create(const Image *src, const Image *tgt) {
+    if (src == NULL || tgt == NULL || src->height != tgt->height ||
+        src->width != tgt->width) {
+        return NULL;
+    }
+
+    size_t total_count = src->height * src->width;
+
+    SortEntry *src_entries = sort_build_entries(src);
+    SortEntry *tgt_entries = sort_build_entries(tgt);
+
+    sort_entries(src_entries, total_count);
+    sort_entries(tgt_entries, total_count);
+
+    if (src_entries == NULL || tgt_entries == NULL) {
+        return NULL;
+    }
+
     Mapping *mapping = malloc(sizeof(Mapping));
 
     if (mapping == NULL) {
         return NULL;
     }
 
-    int *dest = malloc(sizeof(int) * count);
+    int *dest = malloc(sizeof(int) * total_count);
 
     if (dest == NULL) {
         free(mapping);
         return NULL;
     }
 
-    mapping->count = count;
+    mapping->count = total_count;
     mapping->dest = dest;
+
+    for (size_t i = 0; i < total_count; i++) {
+        mapping->dest[src_entries[i].index] = tgt_entries[i].index;
+    }
+
+    free(src_entries);
+    free(tgt_entries);
 
     return mapping;
 }
+
+// Mapping *mapping_create(int count) {
+//     Mapping *mapping = malloc(sizeof(Mapping));
+//
+//     if (mapping == NULL) {
+//         return NULL;
+//     }
+//
+//     int *dest = malloc(sizeof(int) * count);
+//
+//     if (dest == NULL) {
+//         free(mapping);
+//         return NULL;
+//     }
+//
+//     mapping->count = count;
+//     mapping->dest = dest;
+//
+//     return mapping;
+// }
 
 void mapping_free(Mapping *mapping) {
     if (mapping == NULL) {
