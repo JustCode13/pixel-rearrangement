@@ -39,6 +39,6 @@ SortEntry *sort_build_entries(const Image *image) {
     return entries;
 }
 
-void sort_entries(SortEntry *entries, int entries_count) {
-    qsort(entries, entries_count, sizeof(SortEntry), compare_entries);
+void sort_entries(SortEntry *entries, size_t entries_count) {
+    qsort(entries, entries_count, sizeof(SortEntry), entry_compare);
 }
