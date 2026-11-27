@@ -20,5 +20,6 @@ Color image_get_pixel(Image *img, int x, int y);
 void image_set_pixel(Image *image_ptr, int x, int y, Color *color);
 // int image_create(Image *image_ptr, int width, int height);
 Image *image_create(int w, int h);
+Image *image_resize(Image *img, int new_w, int new_h);
 
 #endif

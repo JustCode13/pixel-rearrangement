@@ -4,7 +4,7 @@
 #include "color.h"
 
 typedef struct SortEntry {
-    unsigned int index;
+    int index;
     SortKey *key;
 } SortEntry;
 
