@@ -23,6 +23,74 @@ void print_usage(const char *prog) {
     return;
 }
 
+static int parse_args(int argc, char **argv, Args *out) {
+    // 1. Initialize defaults
+    out->size = 256;
+    out->frames = 60;
+    out->ease = EASE_LINEAR;
+    out->out_dir = "output/frames";
+
+    // 2. Validate argument count
+    if (argc != 11 || out == NULL) {
+        return 0;
+    }
+
+    // 3. Read image paths
+    out->src_path = argv[1];
+    out->tgt_path = argv[2];
+
+    // 4. Validate and parse --size
+    if (strcmp(argv[3], "--size") != 0) {
+        return 0;
+    }
+
+    char *end;
+    errno = 0;
+    long size = strtol(argv[4], &end, 10);
+
+    if (errno != 0 || *end != '\0' || size <= 0 || size > INT_MAX) {
+        return 0;
+    }
+
+    out->size = (int)size;
+
+    // 5. Validate and parse --frames
+    if (strcmp(argv[5], "--frames") != 0) {
+        return 0;
+    }
+
+    errno = 0;
+    long frames = strtol(argv[6], &end, 10);
+
+    if (errno != 0 || *end != '\0' || frames < 2 || frames > INT_MAX) {
+        return 0;
+    }
+
+    out->frames = (int)frames;
+
+    // 6. Validate and parse --ease
+    if (strcmp(argv[7], "--ease") != 0) {
+        return 0;
+    }
+
+    if (strcmp(argv[8], "linear") == 0) {
+        out->ease = EASE_LINEAR;
+    } else if (strcmp(argv[8], "cubic") == 0) {
+        out->ease = EASE_IN_OUT_CUBIC;
+    } else {
+        return 0;
+    }
+
+    // 7. Validate and read --out
+    if (strcmp(argv[9], "--out") != 0 || argv[10][0] == '\0') {
+        return 0;
+    }
+
+    out->out_dir = argv[10];
+
+    return 1;
+}
+
 int main(void) {
     Color colors1[] = {
         {0, 0, 0}, {255, 255, 255}, {255, 0, 0}, {0, 255, 0}, {128, 128, 128}};
