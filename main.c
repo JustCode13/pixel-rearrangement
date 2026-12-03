@@ -7,6 +7,8 @@
 #include "include/animate.h"
 #include "include/color.h"
 
+typedef enum { MODE_IMAGE, MODE_VIDEO } Mode;
+
 typedef struct Args {
     const char *src_path;
     const char *tgt_path;
@@ -91,22 +93,93 @@ static int parse_args(int argc, char **argv, Args *out) {
     return 1;
 }
 
-int main(void) {
-    Color colors1[] = {
-        {0, 0, 0}, {255, 255, 255}, {255, 0, 0}, {0, 255, 0}, {128, 128, 128}};
+int main(int argc, char **argv) {
+    Args args = {0};
 
-    SortKey *key1 = color_make_key(&colors1[0]);
-    SortKey *key2 = color_make_key(&colors1[1]);
+    Image *src_original = NULL;
+    Image *tgt_original = NULL;
 
-    int result = color_key_compare(key1, key2);
+    Image *src = NULL;
+    Image *tgt = NULL;
 
-    if (result < 0) {
-        printf("key1 comes before key2\n");
-    } else if (result > 0) {
-        printf("key2 comes before key1\n");
-    } else {
-        printf("They are equal\n");
+    Mapping *mapping = NULL;
+
+    int status = EXIT_FAILURE;
+
+    // 1. Parse command-line arguments
+    if (!parse_args(argc, argv, &args)) {
+        print_usage(argv[0]);
+        goto cleanup;
     }
 
-    return 0;
+    // 2. Load source image
+    src_original = image_load(args.src_path);
+
+    if (src_original == NULL) {
+        fprintf(stderr, "Error: Failed to load source image.\n");
+        goto cleanup;
+    }
+
+    // 3. Load target image
+    tgt_original = image_load(args.tgt_path);
+
+    if (tgt_original == NULL) {
+        fprintf(stderr, "Error: Failed to load target image.\n");
+        goto cleanup;
+    }
+
+    // 4. Resize source image
+    src = image_resize(src_original, args.size, args.size);
+
+    if (src == NULL) {
+        fprintf(stderr, "Error: Failed to resize source image.\n");
+        goto cleanup;
+    }
+
+    // 5. Resize target image
+    tgt = image_resize(tgt_original, args.size, args.size);
+
+    if (tgt == NULL) {
+        fprintf(stderr, "Error: Failed to resize target image.\n");
+        goto cleanup;
+    }
+
+    // 6. Create pixel mapping
+    mapping = mapping_create(src, tgt);
+
+    if (mapping == NULL) {
+        fprintf(stderr, "Error: Failed to create pixel mapping.\n");
+        goto cleanup;
+    }
+
+    // 7. Validate mapping
+    if (!mapping_validate(mapping)) {
+        fprintf(stderr, "Error: Invalid pixel mapping.\n");
+        goto cleanup;
+    }
+
+    // 8. Configure animation
+    AnimConfig config = {
+        .frames = args.frames, .ease = args.ease, .out_dir = args.out_dir};
+
+    // 9. Generate animation frames
+    if (!animate_run(src, mapping, &config)) {
+        fprintf(stderr, "Error: Failed to generate animation.\n");
+        goto cleanup;
+    }
+
+    status = EXIT_SUCCESS;
+
+cleanup:
+
+    // 10. Release allocated resources
+    image_free(src_original);
+    image_free(tgt_original);
+
+    image_free(src);
+    image_free(tgt);
+
+    mapping_free(mapping);
+
+    return status;
 }
