@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 
 #include "include/animate.h"
 #include "include/color.h"
@@ -26,6 +27,22 @@ void print_usage(const char *prog) {
         "  image mode: --out is a .png file   (default output/result.png)\n"
         "  video mode: --out is a directory   (default output/frames)\n",
         prog);
+}
+
+static void make_dirs(const char *path) {
+    char tmp[512];
+
+    snprintf(tmp, sizeof(tmp), "%s", path);
+
+    for (char *p = tmp + 1; *p; p++) {
+        if (*p == '/') {
+            *p = '\0';
+            mkdir(tmp, 0755);
+            *p = '/';
+        }
+    }
+
+    mkdir(tmp, 0755);
 }
 
 static int parse_args(int argc, char **argv, Args *out) {
