@@ -19,10 +19,13 @@ typedef struct Args {
 } Args;
 
 void print_usage(const char *prog) {
-    printf("USAGE: src_img tgt_img --size N --frames N --ease linear|cubit "
-           "--out dir");
-
-    return;
+    fprintf(
+        stderr,
+        "usage: %s <src> <tgt> [--mode image|video] [--size N] [--frames N]\n"
+        "          [--ease linear|cubic] [--out path]\n"
+        "  image mode: --out is a .png file   (default output/result.png)\n"
+        "  video mode: --out is a directory   (default output/frames)\n",
+        prog);
 }
 
 static int parse_args(int argc, char **argv, Args *out) {
