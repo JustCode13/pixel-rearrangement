@@ -97,92 +97,21 @@ static int parse_args(int argc, char **argv, Args *a) {
 }
 
 int main(int argc, char **argv) {
-    Args args = {0};
+    Args a;
 
-    Image *src_original = NULL;
-    Image *tgt_original = NULL;
-
-    Image *src = NULL;
-    Image *tgt = NULL;
-
-    Mapping *mapping = NULL;
-
-    int status = EXIT_FAILURE;
-
-    // 1. Parse command-line arguments
-    if (!parse_args(argc, argv, &args)) {
+    if (!parse_args(argc, argv, &a)) {
         print_usage(argv[0]);
-        goto cleanup;
+        return 1;
     }
 
-    // 2. Load source image
-    src_original = image_load(args.src_path);
+    Image *src_raw = image_load(a.src_path);
+    Image *tgt_raw = image_load(a.tgt_path);
 
-    if (src_original == NULL) {
-        fprintf(stderr, "Error: Failed to load source image.\n");
-        goto cleanup;
+    if (!src_raw || !tgt_raw) {
+        fprintf(stderr, "Error: cannot load images. \n");
+        image_free(src_raw);
+        image_free(tgt_raw);
+
+        return 1;
     }
-
-    // 3. Load target image
-    tgt_original = image_load(args.tgt_path);
-
-    if (tgt_original == NULL) {
-        fprintf(stderr, "Error: Failed to load target image.\n");
-        goto cleanup;
-    }
-
-    // 4. Resize source image
-    src = image_resize(src_original, args.size, args.size);
-
-    if (src == NULL) {
-        fprintf(stderr, "Error: Failed to resize source image.\n");
-        goto cleanup;
-    }
-
-    // 5. Resize target image
-    tgt = image_resize(tgt_original, args.size, args.size);
-
-    if (tgt == NULL) {
-        fprintf(stderr, "Error: Failed to resize target image.\n");
-        goto cleanup;
-    }
-
-    // 6. Create pixel mapping
-    mapping = mapping_create(src, tgt);
-
-    if (mapping == NULL) {
-        fprintf(stderr, "Error: Failed to create pixel mapping.\n");
-        goto cleanup;
-    }
-
-    // 7. Validate mapping
-    if (!mapping_validate(mapping)) {
-        fprintf(stderr, "Error: Invalid pixel mapping.\n");
-        goto cleanup;
-    }
-
-    // 8. Configure animation
-    AnimConfig config = {
-        .frames = args.frames, .ease = args.ease, .out_dir = args.out_dir};
-
-    // 9. Generate animation frames
-    if (!animate_run(src, mapping, &config)) {
-        fprintf(stderr, "Error: Failed to generate animation.\n");
-        goto cleanup;
-    }
-
-    status = EXIT_SUCCESS;
-
-cleanup:
-
-    // 10. Release allocated resources
-    image_free(src_original);
-    image_free(tgt_original);
-
-    image_free(src);
-    image_free(tgt);
-
-    mapping_free(mapping);
-
-    return status;
 }
