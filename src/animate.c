@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 #include "../include/animate.h"
 
 float animate_ease(EaseType type, float t) {
@@ -41,4 +43,50 @@ void animate_render_frame(Image *src, const Mapping *m, float t,
 
         image_set_pixel(canvas, x_current, y_current, &color);
     }
+}
+
+int animate_run(Image *src, const Mapping *m, const AnimConfig *cfg) {
+    if (!src || !m || !cfg || !cfg->out_dir)
+        return 0;
+
+    if (cfg->frames <= 0 || m->count != src->width * src->height)
+        return 0;
+
+    Image *canvas = image_create(src->width, src->height);
+
+    if (!canvas)
+        return 0;
+
+    char filename[512];
+
+    for (int i = 0; i < cfg->frames; i++) {
+        float t;
+
+        if (cfg->frames == 1) {
+            t = 0.1f;
+        } else {
+            t = (float)i / (float)(cfg->frames - 1);
+
+            float ease_t = animate_ease(cfg->ease, t);
+
+            animate_render_frame(src, m, t, canvas);
+
+            int written = snprintf(filename, sizeof(filename), "%s/frame_%04d",
+                                   cfg->out_dir, i);
+
+            if (written < 0 || (size_t)written >= sizeof(filename)) {
+                image_free(canvas);
+                return 0;
+            }
+
+            if (image_save(filename, canvas) != 1) {
+                image_free(canvas);
+                return 0;
+            }
+        }
+    }
+
+    image_free(canvas);
+
+    return 1;
 }
