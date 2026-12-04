@@ -60,6 +60,15 @@ static int parse_args(int argc, char **argv, Args *a) {
     a->ease = EASE_IN_OUT_CUBIC;
     a->mode = MODE_IMAGE;
 
+    for (int i = 3; i < argc; i++) {
+        if (i + 1 >= argc) {
+            return 0;
+        }
+
+        const char *k = argv[i];
+        const char *v = argv[i + 1];
+    }
+
     return 1;
 }
 
