@@ -67,6 +67,30 @@ static int parse_args(int argc, char **argv, Args *a) {
 
         const char *k = argv[i];
         const char *v = argv[i + 1];
+
+        if (!strcmp(k, "--size")) {
+            a->size = atoi(v);
+        } else if (!strcmp(k, "--frames")) {
+            a->frames = atoi(v);
+        } else if (!strcmp(k, "--out")) {
+            a->out = v;
+        } else if (!strcmp(k, "--ease")) {
+            if (!strcmp(v, "linear")) {
+                a->ease = EASE_LINEAR;
+            } else if (!strcmp(v, "cubic")) {
+                a->ease = EASE_IN_OUT_CUBIC;
+            } else {
+                return 0;
+            }
+        } else if (!strcmp(k, "--mode")) {
+            if (!strcmp(v, "video")) {
+                a->mode = MODE_VIDEO;
+            } else {
+                a->mode = MODE_IMAGE;
+            }
+        } else {
+            return 0;
+        }
     }
 
     return 1;
