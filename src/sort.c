@@ -5,13 +5,25 @@
 #include "../include/image.h"
 #include "../include/sort.h"
 
-static int entry_compare(const void *a, const void *b) {
-    SortKey const *key1 = (SortKey *)a;
-    SortKey const *key2 = (SortKey *)b;
+static int entry_compare(const void *pa, const void *pb) {
+    SortEntry const *a = (const SortEntry *)pa;
+    SortEntry const *b = (const SortEntry *)pb;
 
-    int result = color_key_compare(key1, key2);
+    int c = color_key_compare(a->key, b->key);
 
-    return result;
+    if (c != 0) {
+        return c;
+    }
+
+    if (a->index < b->index) {
+        return -1;
+    }
+
+    if (a->index > b->index) {
+        return 1;
+    }
+
+    return 0;
 }
 
 SortEntry *sort_build_entries(const Image *image) {
