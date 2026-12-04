@@ -114,4 +114,15 @@ int main(int argc, char **argv) {
 
         return 1;
     }
+
+    Image *src = image_resize(src_raw, a.size, a.size);
+    Image *tgt = image_resize(tgt_raw, a.size, a.size);
+
+    if (!src || !tgt) {
+        fprintf(stderr, "Error: cannot load images. \n");
+        image_free(src_raw);
+        image_free(tgt_raw);
+
+        return 1;
+    }
 }
