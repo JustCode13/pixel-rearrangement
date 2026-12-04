@@ -70,17 +70,13 @@ int mapping_validate(const Mapping *mapping) {
     for (int i = 0; i < mapping->count; i++) {
         int dest_index = mapping->dest[i];
 
-        if (dest_index < 0 || dest_index >= mapping->count) {
+        if (dest_index < 0 || dest_index >= mapping->count ||
+            seen[dest_index]) {
             free(seen);
             return 1;
         }
 
-        if (seen[mapping->dest[i]] == 1) {
-            free(seen);
-            return 1;
-        }
-
-        seen[mapping->dest[i]] = 1;
+        seen[dest_index] = 1;
     }
 
     free(seen);
