@@ -90,3 +90,27 @@ int animate_run(Image *src, const Mapping *m, const AnimConfig *cfg) {
 
     return 1;
 }
+
+int animate_save_final(Image *src, const Mapping *m, const char *path) {
+    if (!src || !m || !path) {
+        return 0;
+    }
+
+    if (m->count != src->height * src->width) {
+        return 0;
+    }
+
+    Image *canvas = image_create(src->width, src->height);
+
+    if (!canvas) {
+        return 0;
+    }
+
+    animate_render_frame(src, m, 1.0f, canvas);
+
+    int ok = image_save((char *)path, canvas);
+
+    image_free(canvas);
+
+    return ok == 1 ? 1 : 0;
+}
