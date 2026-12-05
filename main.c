@@ -125,4 +125,50 @@ int main(int argc, char **argv) {
 
         return 1;
     }
+
+    Mapping *m = mapping_create(src, tgt);
+
+    if (!m || !mapping_validate(m)) {
+        fprintf(stderr, "Error: invalid pixel mapping. \n");
+        mapping_free(m);
+        image_free(src);
+        image_free(tgt);
+
+        return 1;
+    }
+
+    int ok;
+
+    if (a.mode == MODE_VIDEO) {
+        make_dirs(a.out);
+
+        AnimConfig cfg = {a.frames, a.ease, a.out};
+
+        ok = animate_run(src, m, &cfg);
+    } else {
+        char dir[512];
+
+        snprintf(dir, sizeof(dir), "%s", a.out);
+
+        char *slash = strchr(dir, '/');
+
+        if (slash) {
+            *slash = '\0';
+            make_dirs(dir);
+        }
+
+        ok = animate_save_final(src, m, a.out);
+    }
+
+    if (ok) {
+        printf("Done: %s\n", a.out);
+    } else {
+        fprintf(stderr, "Error: failed writing to %s", a.out);
+    }
+
+    mapping_free(m);
+    image_free(src);
+    image_free(tgt);
+
+    return ok ? 0 : 1;
 }
