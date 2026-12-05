@@ -21,14 +21,8 @@ Color *color_from_image(Image const *image, int index) {
     return color;
 }
 
-float color_luminance(Color const *color) {
-    uint8_t r = (uint8_t)color->r * 0.299;
-    uint8_t g = (uint8_t)color->g * 0.587;
-    uint8_t b = (uint8_t)color->b * 0.114;
-
-    float lum = r + g + b;
-
-    return lum;
+float color_luminance(Color c) {
+    return (0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b) / 255.0f;
 }
 
 void color_to_hsl(Color *color, SortKey *key) {
@@ -71,7 +65,7 @@ void color_to_hsl(Color *color, SortKey *key) {
 }
 
 SortKey *color_make_key(Color *color) {
-    float lum = color_luminance(color);
+    float lum = color_luminance(*color);
 
     SortKey *sortkey = malloc(sizeof(SortKey));
 
