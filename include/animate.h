@@ -19,5 +19,7 @@ typedef struct AnimConfig {
 
 float animate_ease(EaseType type, float t);
 void animate_render_frame(Image *src, const Mapping *m, float t, Image *canvas);
+int animate_run(Image *src, const Mapping *m, const AnimConfig *cfg);
+int animate_save_final(Image *src, const Mapping *m, const char *path);
 
 #endif
