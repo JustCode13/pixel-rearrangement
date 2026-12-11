@@ -58,13 +58,13 @@ void mapping_free(Mapping *mapping) {
 
 int mapping_validate(const Mapping *mapping) {
     if (mapping == NULL || mapping->dest == NULL || mapping->count < 1) {
-        return 1;
+        return 0;
     }
 
     int *seen = calloc(mapping->count, sizeof(int));
 
     if (seen == NULL) {
-        return 1;
+        return 0;
     }
 
     for (int i = 0; i < mapping->count; i++) {
@@ -73,13 +73,12 @@ int mapping_validate(const Mapping *mapping) {
         if (dest_index < 0 || dest_index >= mapping->count ||
             seen[dest_index]) {
             free(seen);
-            return 1;
+            return 0;
         }
 
         seen[dest_index] = 1;
     }
 
     free(seen);
-
-    return 0;
+    return 1;
 }
