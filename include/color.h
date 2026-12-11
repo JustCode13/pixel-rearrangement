@@ -26,7 +26,7 @@ typedef struct Image Image;
 
 SortKey *color_make_key(Color *color);
 void color_to_hsl(Color *color, SortKey *key);
-float color_luminance(Color const *color);
+float color_luminance(Color c);
 Color *color_from_image(Image const *image, int index);
 int color_key_compare(SortKey const *a, SortKey const *b);
 
