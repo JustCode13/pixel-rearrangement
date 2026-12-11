@@ -47,11 +47,9 @@ static void make_dirs(const char *path) {
 }
 
 static int parse_args(int argc, char **argv, Args *a) {
-
-    if (argc < 3) {
+    if (argc < 3)
         return 0;
-    }
-    // 1. Initialize defaults
+
     a->src_path = argv[1];
     a->tgt_path = argv[2];
     a->out = NULL;
@@ -61,36 +59,51 @@ static int parse_args(int argc, char **argv, Args *a) {
     a->mode = MODE_IMAGE;
 
     for (int i = 3; i < argc; i++) {
-        if (i + 1 >= argc) {
+        if (i + 1 >= argc)
             return 0;
-        }
 
         const char *k = argv[i];
-        const char *v = argv[i + 1];
+        const char *v = argv[++i];
 
-        if (!strcmp(k, "--size")) {
+        if (!strcmp(k, "--size")) // we are check if k is equal to --size, if it
+                                  // is we store the value in integer
             a->size = atoi(v);
-        } else if (!strcmp(k, "--frames")) {
+
+        else if (!strcmp(k, "--frames"))
             a->frames = atoi(v);
-        } else if (!strcmp(k, "--out")) {
+
+        else if (!strcmp(k, "--out"))
             a->out = v;
-        } else if (!strcmp(k, "--ease")) {
-            if (!strcmp(v, "linear")) {
+
+        else if (!strcmp(k, "--ease")) {
+            if (!strcmp(v, "linear"))
                 a->ease = EASE_LINEAR;
-            } else if (!strcmp(v, "cubic")) {
+            else if (!strcmp(v, "cubic"))
                 a->ease = EASE_IN_OUT_CUBIC;
-            } else {
+            else
                 return 0;
-            }
-        } else if (!strcmp(k, "--mode")) {
-            if (!strcmp(v, "video")) {
-                a->mode = MODE_VIDEO;
-            } else {
-                a->mode = MODE_IMAGE;
-            }
-        } else {
-            return 0;
         }
+
+        else if (!strcmp(k, "--mode")) {
+            if (!strcmp(v, "video"))
+                a->mode = MODE_VIDEO;
+            else if (!strcmp(v, "image"))
+                a->mode = MODE_IMAGE;
+            else
+                return 0;
+        }
+
+        else
+            return 0;
+    }
+
+    if (a->size < 1 || a->frames < 2)
+        return 0;
+
+    if (!a->out) { // we are check if its NULL, if it is store our default
+                   // values.
+        a->out =
+            (a->mode == MODE_VIDEO) ? "output/frames" : "output/result.png";
     }
 
     return 1;
