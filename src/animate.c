@@ -20,8 +20,8 @@ float animate_ease(EaseType type, float t) {
 
 void animate_render_frame(Image *src, const Mapping *m, float t,
                           Image *canvas) {
-    for (size_t i = 0; i < canvas->width * canvas->height * canvas->channels;
-         i++) {
+    for (size_t i = 0;
+         i < (size_t)canvas->width * canvas->height * canvas->channels; i++) {
         canvas->pixels[i] = 0;
     }
 
@@ -67,9 +67,9 @@ int animate_run(Image *src, const Mapping *m, const AnimConfig *cfg) {
         } else {
             t = (float)i / (float)(cfg->frames - 1);
 
-            float ease_t = animate_ease(cfg->ease, t);
+            float eased_t = animate_ease(cfg->ease, t);
 
-            animate_render_frame(src, m, t, canvas);
+            animate_render_frame(src, m, eased_t, canvas);
 
             int written = snprintf(filename, sizeof(filename), "%s/frame_%04d",
                                    cfg->out_dir, i);
