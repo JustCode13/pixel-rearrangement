@@ -11,6 +11,10 @@ typedef enum EaseType {
     EASE_IN_OUT_CUBIC,
 } EaseType;
 
+typedef enum AnimType {
+    ANIM_DIRECT,
+} AnimType;
+
 typedef struct AnimConfig {
     int frames;
     EaseType ease;
