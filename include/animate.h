@@ -18,6 +18,7 @@ typedef enum AnimType {
 typedef struct AnimConfig {
     int frames;
     EaseType ease;
+    AnimType type;
     const char *out_dir;
 } AnimConfig;
 
