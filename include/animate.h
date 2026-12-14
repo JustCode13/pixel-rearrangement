@@ -14,6 +14,7 @@ typedef enum EaseType {
 typedef enum AnimType {
     ANIM_DIRECT,
     ANIM_WAVE,
+    ANIM_SCATTER,
 } AnimType;
 
 typedef struct AnimConfig {
